@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="description" content="Sites próprios, elegantes e acessíveis para pequenos negócios. Tenha identidade própria e receba pedidos diretamente pelo WhatsApp.">
+  <title>Guilherme | Web Design — Sites para pequenos negócios</title>
+
+  <!-- Fontes: exigem conexão com a internet. O site continua funcional sem elas. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Ícones Lucide via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* =========================================================
+       1. CONFIGURAÇÕES GERAIS E IDENTIDADE VISUAL
+       ========================================================= */
+    :root {
+      --preto: #0A0A0A;
+      --preto-2: #050505;
+      --grafite: #141414;
+      --grafite-2: #1A1A1A;
+      --dourado: #D4AF37;
+      --dourado-claro: #F4E5A1;
+      --dourado-escuro: #C9A24A;
+      --branco: #F5F5F5;
+      --cinza: #B8B8B8;
+      --borda: rgba(212,175,55,.28);
+      --gradiente: linear-gradient(135deg, #D4AF37 0%, #F4E5A1 48%, #C9A24A 100%);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+      --largura: 1160px;
+      --raio: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--preto);
+      color: var(--branco);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    body.menu-aberto { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--dourado); color: #111; }
+
+    .container { width: min(var(--largura), calc(100% - 40px)); margin-inline: auto; }
+    .secao { padding: 108px 0; position: relative; }
+    .secao.alternada { background: var(--grafite); }
+    .secao-escura { background: #0F0F0F; }
+    .linha-dourada {
+      width: 74px; height: 2px; display: block; margin: 0 0 22px;
+      background: var(--gradiente); box-shadow: 0 0 16px rgba(212,175,55,.3);
+    }
+    .sobretitulo {
+      color: var(--dourado); text-transform: uppercase; letter-spacing: .2em;
+      font-size: .72rem; font-weight: 700; margin: 0 0 14px;
+    }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.16; margin: 0; font-weight: 600; }
+    h1 { font-size: clamp(2.55rem, 6vw, 5.2rem); letter-spacing: -.035em; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.35rem); letter-spacing: -.025em; }
+    h3 { font-size: 1.45rem; }
+    p { color: var(--cinza); margin: 0; }
+    .destaque {
+      background: var(--gradiente); -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+    .cabecalho-secao { max-width: 700px; margin-bottom: 52px; }
+    .cabecalho-secao p { margin-top: 18px; max-width: 620px; }
+    .centralizado { text-align: center; margin-inline: auto; }
+    .centralizado .linha-dourada { margin-inline: auto; }
+
+    /* =========================================================
+       2. BOTÕES E ELEMENTOS INTERATIVOS
+       ========================================================= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 13px 23px; border-radius: 999px;
+      border: 1px solid transparent; font-size: .9rem; font-weight: 700;
+      cursor: pointer; transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212,175,55,.2); }
+    .btn-dourado { background: var(--gradiente); color: #17130a; box-shadow: 0 5px 22px rgba(212,175,55,.12); }
+    .btn-outline { border-color: var(--dourado); color: var(--dourado-claro); background: transparent; }
+    .btn-outline:hover { background: rgba(212,175,55,.09); }
+    .btn-whats svg { width: 19px; height: 19px; }
+    .link-texto { color: var(--dourado-claro); font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+    .link-texto:hover { color: #fff; }
+
+    /* =========================================================
+       3. CABEÇALHO E MENU MOBILE
+       ========================================================= */
+    .header {
+      position: fixed; inset: 0 0 auto; z-index: 1000; padding: 17px 0;
+      background: rgba(10,10,10,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid transparent; transition: .3s ease;
+    }
+    .header.rolando { border-color: var(--borda); background: rgba(5,5,5,.95); }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { display: inline-flex; flex-direction: column; line-height: 1.05; flex-shrink: 0; }
+    .logo strong { font: 600 1.35rem var(--serif); letter-spacing: .02em; }
+    .logo span { color: var(--dourado); font-size: .61rem; letter-spacing: .24em; text-transform: uppercase; margin-top: 6px; }
+    .menu { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 23px); }
+    .menu a:not(.btn) { color: #d2d2d2; font-size: .76rem; transition: color .2s; }
+    .menu a:not(.btn):hover { color: var(--dourado-claro); }
+    .menu .btn { min-height: 43px; padding: 10px 17px; font-size: .78rem; }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; border: 1px solid var(--borda);
+      border-radius: 50%; color: var(--dourado); background: transparent; cursor: pointer;
+    }
+
+    /* =========================================================
+       4. HERO
+       ========================================================= */
+    .hero {
+      min-height: 790px; padding: 170px 0 100px; display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse at 78% 44%, rgba(212,175,55,.09), transparent 34%), var(--preto);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; border: 1px solid rgba(212,175,55,.15);
+      border-radius: 50%; pointer-events: none;
+    }
+    .hero::before { width: 650px; height: 650px; right: -170px; top: 90px; }
+    .hero::after { width: 480px; height: 480px; right: -85px; top: 175px; border-color: rgba(212,175,55,.1); }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; position: relative; z-index: 1; }
+    .hero-copy { max-width: 700px; }
+    .hero-copy h1 { max-width: 740px; }
+    .hero-copy .intro { font-size: 1.05rem; max-width: 610px; margin: 25px 0 18px; }
+    .typewriter { color: var(--dourado-claro); min-height: 30px; font-size: .92rem; letter-spacing: .02em; }
+    .cursor { display: inline-block; width: 2px; height: 1em; background: var(--dourado); vertical-align: -2px; margin-left: 3px; animation: piscar .8s steps(2) infinite; }
+    @keyframes piscar { 50% { opacity: 0; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .hero-nota { display: flex; align-items: center; gap: 10px; margin-top: 30px; font-size: .82rem; color: #aaa; }
+    .hero-nota strong { color: var(--dourado-claro); }
+    .hero-visual { min-height: 450px; display: grid; place-items: center; position: relative; }
+    .orbita { width: min(100%, 430px); aspect-ratio: 1; border: 1px solid rgba(212,175,55,.25); border-radius: 50%; display: grid; place-items: center; position: relative; }
+    .orbita::before { content: ""; position: absolute; inset: 32px; border: 1px dashed rgba(212,175,55,.2); border-radius: 50%; }
+    .notebook {
+      width: 82%; background: #101010; border: 1px solid rgba(212,175,55,.55);
+      border-radius: 13px 13px 6px 6px; padding: 10px; transform: rotate(-4deg);
+      box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 35px rgba(212,175,55,.12);
+      position: relative; z-index: 1;
+    }
+    .tela { background: linear-gradient(145deg, #1e1b13, #101010 65%); min-height: 245px; border-radius: 7px; padding: 22px; }
+    .tela-topo { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212,175,55,.25); padding-bottom: 12px; }
+    .tela-topo b { font: 600 1rem var(--serif); color: var(--dourado-claro); }
+    .mini-menu { display: flex; gap: 7px; }
+    .mini-menu i { width: 19px; height: 3px; border-radius: 3px; background: #77632d; }
+    .tela-conteudo { padding: 32px 7px 15px; }
+    .tela-conteudo small { color: var(--dourado); letter-spacing: .2em; font-size: .52rem; }
+    .tela-conteudo strong { display: block; font: 600 1.7rem/1.1 var(--serif); max-width: 230px; margin: 12px 0; }
+    .tela-conteudo span { display: block; width: 75%; height: 4px; background: #514a35; margin: 7px 0; border-radius: 4px; }
+    .tela-conteudo span:last-child { width: 48%; }
+    .tela-cta { display: inline-block; background: var(--gradiente); color: #17130a; font-size: .52rem; font-weight: 800; padding: 7px 12px; border-radius: 20px; margin-top: 13px; }
+    .notebook-base { height: 12px; width: 94%; margin: 0 auto; background: linear-gradient(#777, #252525); border-radius: 0 0 12px 12px; }
+    .selo-flutuante { position: absolute; z-index: 2; right: -2%; bottom: 12%; background: #171717; border: 1px solid var(--borda); border-radius: 13px; padding: 13px 17px; box-shadow: 0 12px 40px #000; }
+    .selo-flutuante strong { display: block; color: var(--dourado-claro); font: 600 1.3rem var(--serif); }
+    .selo-flutuante span { color: var(--cinza); font-size: .68rem; }
+
+    /* =========================================================
+       5. CARDS, GRIDS E SEÇÕES
+       ========================================================= */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012));
+      border: 1px solid var(--borda); border-radius: var(--raio); padding: 27px;
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+    .card:hover { transform: translateY(-5px); border-color: rgba(212,175,55,.7); box-shadow: 0 15px 40px rgba(212,175,55,.08); }
+    .icone {
+      width: 46px; height: 46px; border: 1px solid rgba(212,175,55,.35);
+      border-radius: 13px; display: grid; place-items: center; color: var(--dourado);
+      background: rgba(212,175,55,.06); margin-bottom: 20px;
+    }
+    .icone svg { width: 21px; height: 21px; stroke-width: 1.6; }
+    .card p { font-size: .88rem; margin-top: 10px; }
+    .lista-check { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+    .lista-check li { color: #d0d0d0; font-size: .87rem; display: flex; align-items: flex-start; gap: 10px; }
+    .lista-check svg { width: 17px; height: 17px; color: var(--dourado); flex-shrink: 0; margin-top: 3px; }
+
+    /* Comparativo marketplace x site próprio */
+    .comparativo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .comparativo .card { padding: 34px; }
+    .comparativo .card.site { background: linear-gradient(145deg, rgba(212,175,55,.11), rgba(20,20,20,.9)); border-color: rgba(212,175,55,.58); }
+    .comparativo h3 { display: flex; align-items: center; gap: 12px; }
+    .comparativo h3 svg { color: var(--dourado); width: 22px; }
+
+    /* =========================================================
+       6. PROJETOS — links e imagens podem ser trocados aqui
+       ========================================================= */
+    .projetos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .projeto {
+      display: block; overflow: hidden; padding: 0; background: #111;
+      border: 1px solid var(--borda); border-radius: 20px;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .projeto:hover { transform: translateY(-7px); border-color: var(--dourado); box-shadow: 0 18px 48px rgba(212,175,55,.13); }
+    .projeto-imagem {
+      min-height: 265px; display: grid; place-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 70% 30%, rgba(212,175,55,.2), transparent 35%), linear-gradient(135deg, #242016, #090909 70%);
+      border-bottom: 1px solid var(--borda);
+    }
+    .projeto-imagem::before { content: ""; position: absolute; width: 75%; height: 75%; border: 1px solid rgba(212,175,55,.2); transform: rotate(-12deg); }
+    .mockup-site { width: 68%; min-height: 165px; padding: 16px; background: #101010; border: 1px solid rgba(212,175,55,.6); border-radius: 9px; box-shadow: 0 20px 40px #000; position: relative; z-index: 1; transform: rotate(-3deg); }
+    .mockup-site .barra { display: flex; gap: 5px; padding-bottom: 10px; border-bottom: 1px solid #554725; }
+    .mockup-site .barra i { width: 5px; height: 5px; border-radius: 50%; background: var(--dourado); opacity: .8; }
+    .mockup-site b { display: block; color: var(--dourado-claro); font: 600 1.35rem var(--serif); margin: 20px 0 6px; }
+    .mockup-site span { color: #aaa; font-size: .57rem; }
+    .badge-projeto { position: absolute; top: 18px; left: 18px; z-index: 2; background: var(--gradiente); color: #16120a; font-size: .62rem; font-weight: 800; letter-spacing: .12em; padding: 7px 11px; border-radius: 30px; }
+    .projeto-info { padding: 27px; }
+    .projeto-info .tipo { color: var(--dourado); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    .projeto-info h3 { margin-top: 7px; }
+    .projeto-info p { margin: 10px 0 20px; font-size: .88rem; }
+    .projeto-cta { display: inline-flex; align-items: center; gap: 9px; color: var(--dourado-claro); font-size: .85rem; font-weight: 700; }
+    .projeto-cta svg { width: 17px; }
+    .cta-projetos { margin-top: 26px; padding: 38px; border: 1px solid var(--dourado); border-radius: 20px; background: radial-gradient(ellipse at 85% 10%, rgba(212,175,55,.13), transparent 45%), #111; display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .cta-projetos p { max-width: 600px; margin-top: 10px; }
+
+    /* Processo */
+    .processo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+    .passo { position: relative; padding-top: 10px; }
+    .numero { width: 49px; height: 49px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--dourado); color: var(--dourado-claro); font: 600 1.2rem var(--serif); margin-bottom: 23px; background: var(--preto); box-shadow: 0 0 22px rgba(212,175,55,.08); }
+    .passo:not(:last-child)::after { content: ""; position: absolute; top: 34px; left: 60px; width: calc(100% - 55px); height: 1px; background: linear-gradient(90deg, rgba(212,175,55,.55), transparent); }
+    .passo p { font-size: .86rem; margin-top: 9px; max-width: 230px; }
+
+    /* Serviços */
+    .preco-card { position: relative; display: flex; flex-direction: column; }
+    .preco-card.destaque-card { border-color: var(--dourado); background: linear-gradient(160deg, rgba(212,175,55,.12), #141414 55%); box-shadow: 0 0 35px rgba(212,175,55,.07); }
+    .mais-vendido { position: absolute; top: -13px; right: 22px; background: var(--gradiente); color: #17130a; border-radius: 30px; padding: 5px 12px; font-size: .62rem; font-weight: 800; letter-spacing: .1em; }
+    .preco { color: var(--dourado-claro); font: 600 1.8rem var(--serif); margin: 16px 0 4px; }
+    .preco-card .lista-check { margin-bottom: 27px; flex: 1; }
+    .preco-card .btn { width: 100%; }
+
+    /* Sobre e timeline */
+    .sobre-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; }
+    .avatar {
+      min-height: 380px; border: 1px solid var(--dourado); border-radius: 180px 180px 20px 20px;
+      background: radial-gradient(circle at 50% 35%, rgba(212,175,55,.22), transparent 42%), linear-gradient(145deg, #252016, #0b0b0b);
+      display: grid; place-items: center; position: relative; overflow: hidden;
+    }
+    .avatar::before { content: ""; position: absolute; width: 220px; height: 220px; border: 1px solid rgba(212,175,55,.25); border-radius: 50%; }
+    .avatar svg { width: 100px; height: 100px; color: var(--dourado); stroke-width: .8; position: relative; }
+    .timeline-mini { display: grid; gap: 17px; margin-top: 28px; }
+    .timeline-item { display: flex; gap: 14px; align-items: flex-start; }
+    .timeline-item i { width: 9px; height: 9px; border-radius: 50%; background: var(--dourado); margin-top: 8px; box-shadow: 0 0 12px rgba(212,175,55,.4); flex-shrink: 0; }
+    .timeline-item p { font-size: .85rem; }
+    .timeline-item strong { color: var(--branco); }
+
+    /* Depoimentos demonstrativos */
+    .aviso-demo { font-size: .76rem; color: #a99b70; margin-top: 12px; }
+    .depoimento { position: relative; padding-top: 40px; }
+    .aspas { color: var(--dourado); font: 4.5rem/1 var(--serif); position: absolute; top: 7px; left: 25px; opacity: .8; }
+    .depoimento .autor { color: var(--branco); font-weight: 700; margin-top: 22px; font-size: .88rem; }
+    .depoimento .autor small { display: block; color: var(--dourado); font-weight: 400; }
+
+    /* FAQ */
+    .faq-lista { max-width: 850px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq-item { border: 1px solid var(--borda); border-radius: 13px; background: rgba(255,255,255,.02); overflow: hidden; }
+    .faq-pergunta { width: 100%; padding: 21px 23px; background: transparent; border: 0; color: var(--branco); display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; cursor: pointer; font-weight: 600; }
+    .faq-pergunta svg { color: var(--dourado); flex-shrink: 0; transition: transform .25s; }
+    .faq-resposta { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-resposta p { padding: 0 23px 21px; font-size: .88rem; }
+    .faq-item.ativo .faq-pergunta svg { transform: rotate(45deg); }
+
+    /* Blog */
+    .artigo { display: flex; flex-direction: column; }
+    .artigo .tag { color: var(--dourado); font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+    .artigo h3 { margin-top: 13px; }
+    .artigo p { margin: 12px 0 20px; font-size: .87rem; flex: 1; }
+
+    /* Contato */
+    .contato-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 45px; align-items: start; }
+    .contato-destaque { padding: 35px; border: 1px solid var(--dourado); border-radius: 20px; background: radial-gradient(ellipse at 20% 0%, rgba(212,175,55,.13), transparent 55%), #111; }
+    .contato-destaque .btn { width: 100%; min-height: 62px; margin: 26px 0 17px; font-size: .95rem; }
+    .redes { display: flex; gap: 12px; margin-top: 24px; }
+    .redes a { width: 43px; height: 43px; border: 1px solid var(--borda); border-radius: 50%; display: grid; place-items: center; color: var(--dourado); transition: .2s; }
+    .redes a:hover { background: rgba(212,175,55,.12); box-shadow: 0 0 20px rgba(212,175,55,.15); }
+    .redes svg { width: 18px; }
+    .formulario { display: grid; gap: 15px; }
+    .campo { display: grid; gap: 7px; }
+    .campo label { color: #ddd; font-size: .8rem; font-weight: 600; }
+    .campo input, .campo textarea {
+      width: 100%; border: 1px solid rgba(255,255,255,.13); border-radius: 10px;
+      padding: 14px 15px; color: var(--branco); background: #111; outline: none; transition: border .2s, box-shadow .2s;
+    }
+    .campo input:focus, .campo textarea:focus { border-color: var(--dourado); box-shadow: 0 0 0 3px rgba(212,175,55,.08); }
+    .campo textarea { min-height: 125px; resize: vertical; }
+    .mensagem-form { min-height: 24px; color: var(--dourado-claro); font-size: .82rem; }
+
+    /* Footer e controles fixos */
+    footer { background: var(--preto-2); padding: 55px 0 25px; border-top: 1px solid var(--borda); }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 45px; padding-bottom: 38px; }
+    .footer-grid p { font-size: .83rem; max-width: 340px; margin-top: 15px; }
+    .footer-links { display: grid; gap: 9px; align-content: start; }
+    .footer-links strong { color: var(--dourado-claro); margin-bottom: 7px; font: 600 1.1rem var(--serif); }
+    .footer-links a { color: #aaa; font-size: .82rem; width: fit-content; }
+    .footer-links a:hover { color: var(--dourado); }
+    .copyright { border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; color: #777; font-size: .73rem; }
+    .whats-flutuante {
+      position: fixed; right: 25px; bottom: 25px; z-index: 1200; width: 62px; height: 62px;
+      display: grid; place-items: center; border-radius: 50%; background: var(--gradiente);
+      color: #17130a; border: 1px solid #f5df91; box-shadow: 0 5px 25px rgba(212,175,55,.3);
+      animation: pulso 2.5s infinite; transition: transform .2s;
+    }
+    .whats-flutuante:hover { transform: scale(1.08); }
+    .whats-flutuante svg { width: 28px; height: 28px; }
+    .whats-flutuante::before {
+      content: "Fale conosco"; position: absolute; right: 75px; white-space: nowrap;
+      background: #1a1a1a; color: var(--dourado-claro); border: 1px solid var(--borda);
+      padding: 7px 12px; border-radius: 8px; font: 600 .75rem var(--sans);
+      opacity: 0; transform: translateX(6px); transition: .2s; pointer-events: none;
+    }
+    .whats-flutuante:hover::before { opacity: 1; transform: translateX(0); }
+    @keyframes pulso { 0%,100% { box-shadow: 0 5px 25px rgba(212,175,55,.28), 0 0 0 0 rgba(212,175,55,.25); } 55% { box-shadow: 0 5px 25px rgba(212,175,55,.28), 0 0 0 13px rgba(212,175,55,0); } }
+    .topo {
+      position: fixed; right: 32px; bottom: 101px; z-index: 1100; width: 42px; height: 42px;
+      display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--borda);
+      background: #151515; color: var(--dourado); opacity: 0; pointer-events: none; transform: translateY(10px); transition: .25s;
+    }
+    .topo.visivel { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .topo:hover { box-shadow: 0 0 18px rgba(212,175,55,.2); }
+    .revelar { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .revelar.visivel { opacity: 1; transform: translateY(0); }
+
+    /* =========================================================
+       7. RESPONSIVIDADE — celular, tablet e desktop
+       ========================================================= */
+    @media (max-width: 1050px) {
+      .menu { gap: 12px; }
+      .menu a:not(.btn) { font-size: .69rem; }
+      .menu .btn { padding-inline: 13px; }
+      .hero-grid { gap: 20px; }
+      .hero-visual { min-height: 390px; }
+    }
+    @media (max-width: 820px) {
+      .secao { padding: 82px 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-wrap > .btn { display: none; }
+      .menu {
+        position: fixed; top: 75px; left: 0; right: 0; bottom: 0; padding: 35px 25px 50px;
+        background: rgba(7,7,7,.98); backdrop-filter: blur(18px); border-top: 1px solid var(--borda);
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        transform: translateX(100%); transition: transform .3s ease; overflow-y: auto;
+      }
+      .menu.aberto { transform: translateX(0); }
+      .menu a:not(.btn) { font-size: 1rem; padding: 15px 5px; border-bottom: 1px solid rgba(255,255,255,.07); }
+      .menu .btn { margin-top: 22px; min-height: 52px; }
+      .hero { min-height: auto; padding: 145px 0 75px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 360px; margin-top: 15px; }
+      .orbita { max-width: 350px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .processo { grid-template-columns: repeat(2, 1fr); row-gap: 35px; }
+      .passo:nth-child(2)::after { display: none; }
+      .sobre-grid { gap: 35px; }
+      .footer-grid { gap: 25px; }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(var(--largura), calc(100% - 30px)); }
+      .secao { padding: 72px 0; }
+      .hero { padding-top: 130px; }
+      .hero-copy .intro { font-size: .95rem; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .hero-visual { min-height: 300px; }
+      .orbita { max-width: 290px; }
+      .tela { min-height: 205px; padding: 16px; }
+      .tela-conteudo { padding-top: 22px; }
+      .tela-conteudo strong { font-size: 1.35rem; }
+      .selo-flutuante { right: -1%; bottom: 4%; }
+      .grid-2, .grid-3, .projetos-grid, .comparativo, .contato-grid, .sobre-grid { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .card { padding: 22px; }
+      .comparativo .card { padding: 25px; }
+      .projeto-imagem { min-height: 220px; }
+      .cta-projetos { padding: 27px; flex-direction: column; align-items: flex-start; }
+      .processo { grid-template-columns: 1fr; gap: 25px; }
+      .passo { display: grid; grid-template-columns: 52px 1fr; column-gap: 15px; }
+      .passo .numero { grid-row: span 2; margin: 0; }
+      .passo h3 { align-self: end; }
+      .passo p { max-width: none; margin-top: 5px; }
+      .passo::after { display: none; }
+      .preco-card { padding: 25px; }
+      .sobre-grid { gap: 30px; }
+      .avatar { min-height: 290px; max-width: 300px; margin: 0 auto; width: 100%; }
+      .contato-grid { gap: 25px; }
+      .contato-destaque { padding: 25px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .copyright { flex-direction: column; }
+      .whats-flutuante { width: 56px; height: 56px; right: 16px; bottom: 17px; }
+      .topo { right: 23px; bottom: 85px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .revelar { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================
+       CABEÇALHO — altere "Guilherme" para o nome profissional desejado
+       ======================================================= -->
+  <header class="header" id="inicio">
+    <div class="container nav-wrap">
+      <a class="logo" href="#inicio" aria-label="Guilherme Web Design - início">
+        <strong>Guilherme</strong><span>Web Design</span>
+      </a>
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#por-que">Por que ter um site</a>
+        <a href="#para-quem">Para quem</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#processo">Processo</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a>
+      </nav>
+      <a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal"><i data-lucide="menu"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy revelar">
+          <span class="sobretitulo">Sites profissionais para pequenos negócios</span>
+          <h1>Seu negócio merece mais que um <span class="destaque">perfil no marketplace.</span></h1>
+          <p class="intro">Tenha um site com a identidade da sua marca, mostre seus produtos e serviços com orgulho e receba contatos diretamente dos seus clientes — sem depender só de plataformas de terceiros.</p>
+          <div class="typewriter"><span id="texto-digitando"></span><span class="cursor"></span></div>
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="#projetos"><i data-lucide="eye"></i> Ver projetos</a>
+            <a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a>
+          </div>
+          <div class="hero-nota"><i data-lucide="badge-check" style="color:var(--dourado);width:19px"></i><span><strong>2 projetos reais entregues</strong> — e muito cuidado em cada novo trabalho.</span></div>
+        </div>
+        <div class="hero-visual revelar" aria-label="Ilustração de um site aberto em um notebook">
+          <div class="orbita">
+            <div class="notebook">
+              <div class="tela">
+                <div class="tela-topo"><b>Sua Marca</b><div class="mini-menu"><i></i><i></i><i></i></div></div>
+                <div class="tela-conteudo"><small>FEITO PARA VOCÊ</small><strong>Uma presença digital com personalidade.</strong><span></span><span></span><span></span><b class="tela-cta">CONHEÇA</b></div>
+              </div>
+              <div class="notebook-base"></div>
+            </div>
+            <div class="selo-flutuante"><strong>Seu espaço.</strong><span>Sua marca, suas regras.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUE TER SITE -->
+    <section class="secao alternada" id="por-que">
+      <div class="container">
+        <div class="cabecalho-secao revelar">
+          <span class="sobretitulo">Mais liberdade para crescer</span><span class="linha-dourada"></span>
+          <h2>Por que ter um <span class="destaque">site próprio?</span></h2>
+          <p>Marketplaces podem ajudar a começar, mas sua marca merece um espaço que seja realmente seu. Um site próprio fortalece sua presença e cria um caminho direto entre você e o cliente.</p>
+        </div>
+        <div class="comparativo revelar">
+          <article class="card">
+            <h3><i data-lucide="store"></i> Marketplace</h3>
+            <p>Você participa de um ambiente compartilhado com muitas outras marcas.</p>
+            <ul class="lista-check">
+              <li><i data-lucide="minus-circle"></i> Concorrência lado a lado com outros vendedores</li>
+              <li><i data-lucide="minus-circle"></i> Regras e condições definidas pela plataforma</li>
+              <li><i data-lucide="minus-circle"></i> Identidade visual limitada ao padrão do serviço</li>
+              <li><i data-lucide="minus-circle"></i> Relacionamento com o cliente mediado pela plataforma</li>
+            </ul>
+          </article>
+          <article class="card site">
+            <h3><i data-lucide="crown"></i> Seu site próprio</h3>
+            <p>Um endereço digital com a cara do seu negócio e liberdade para apresentar sua marca.</p>
+            <ul class="lista-check">
+              <li><i data-lucide="check-circle-2"></i> Sua identidade, seu domínio e sua apresentação</li>
+              <li><i data-lucide="check-circle-2"></i> Contato direto por WhatsApp ou formulário</li>
+              <li><i data-lucide="check-circle-2"></i> Mais espaço para contar sua história</li>
+              <li><i data-lucide="check-circle-2"></i> Menos dependência de uma única plataforma</li>
+            </ul>
+          </article>
+        </div>
+        <div class="grid-4" style="margin-top:22px">
+          <article class="card revelar"><div class="icone"><i data-lucide="unlock"></i></div><h3>Independência</h3><p>Um canal próprio para apresentar e divulgar seu trabalho.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="palette"></i></div><h3>Identidade visual</h3><p>Seu estilo, suas cores e a personalidade da sua marca.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="messages-square"></i></div><h3>Contato direto</h3><p>Facilite pedidos e conversas pelo WhatsApp.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="shield-check"></i></div><h3>Credibilidade</h3><p>Uma apresentação profissional para passar confiança.</p></article>
+        </div>
+        <p style="font-size:.74rem;margin-top:17px">* Um site pode ter custos de domínio, hospedagem ou serviços externos, conforme a estrutura escolhida. Não há promessa de vendas ou de ausência total de custos.</p>
+      </div>
+    </section>
+
+    <!-- PARA QUEM -->
+    <section class="secao" id="para-quem">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Seu trabalho merece ser visto</span><span class="linha-dourada"></span><h2>Para quem é <span class="destaque">esse trabalho?</span></h2><p>Para quem faz acontecer todos os dias e quer mostrar seus produtos e serviços de um jeito profissional.</p></div>
+        <div class="grid-3">
+          <article class="card revelar"><div class="icone"><i data-lucide="scissors"></i></div><h3>Costureiras e ateliês</h3><p>Mostre peças, encomendas, detalhes e o cuidado por trás de cada criação.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="cake-slice"></i></div><h3>Confeiteiras</h3><p>Apresente bolos, doces, sabores e opções de encomenda em um só lugar.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="shopping-bag"></i></div><h3>Lojas de bairro</h3><p>Divulgue novidades, horários, localização e formas de atendimento.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="monitor-smartphone"></i></div><h3>Lojas online</h3><p>Organize seu catálogo e ofereça um caminho direto para fazer pedidos.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="wrench"></i></div><h3>Prestadores de serviço</h3><p>Explique o que você faz, mostre resultados e facilite os orçamentos.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="gem"></i></div><h3>Artesãos e criadores</h3><p>Dê destaque às suas peças e conte a história que torna seu trabalho único.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="secao secao-escura" id="diferenciais">
+      <div class="container">
+        <div class="cabecalho-secao revelar"><span class="sobretitulo">Uma parceria próxima</span><span class="linha-dourada"></span><h2>Pequeno negócio merece <span class="destaque">atenção de verdade.</span></h2><p>Um processo claro, conversa sem complicação e soluções pensadas para a realidade de quem empreende.</p></div>
+        <div class="grid-3">
+          <article class="card revelar"><div class="icone"><i data-lucide="heart-handshake"></i></div><h3>Atendimento próximo</h3><p>Você conversa diretamente comigo e participa das decisões do projeto.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="wallet"></i></div><h3>Preço acessível</h3><p>Escopo e investimento conversados com transparência antes de começar.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="timer"></i></div><h3>Prazo combinado</h3><p>Organização e alinhamento para você saber o que esperar.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="life-buoy"></i></div><h3>Suporte após a entrega</h3><p>Orientação para colocar seu site no ar e entender como utilizá-lo.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="file-code-2"></i></div><h3>Seu projeto é seu</h3><p>Entrega dos arquivos combinados e clareza sobre acessos e responsabilidades.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="hand-coins"></i></div><h3>Sem surpresa</h3><p>Custos de domínio, hospedagem e serviços extras são explicados antes.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS REAIS -->
+    <section class="secao alternada" id="projetos">
+      <div class="container">
+        <div class="cabecalho-secao revelar"><span class="sobretitulo">Trabalho na prática</span><span class="linha-dourada"></span><h2>Projetos <span class="destaque">realizados.</span></h2><p>Sites reais, de negócios reais. Clique e veja como ficaram.</p></div>
+        <div class="projetos-grid">
+          <!-- Projeto 1: troque o mockup por uma imagem real usando uma tag img, se desejar. -->
+          <a class="projeto revelar" href="https://guilhermedpsb-sys.github.io/Tuko-Store---LOJA-PARA-PS4/site2.html" target="_blank" rel="noopener" aria-label="Abrir o site Tuko Store em nova aba">
+            <div class="projeto-imagem">
+              <span class="badge-projeto">PROJETO REAL · SITE NO AR</span>
+              <div class="mockup-site"><div class="barra"><i></i><i></i><i></i></div><b>TUKO STORE</b><span>Seu próximo jogo começa aqui.</span></div>
+            </div>
+            <div class="projeto-info"><span class="tipo">Loja virtual · Games</span><h3>Tuko Store</h3><p>Loja virtual de jogos para PlayStation 4, com catálogo de jogos, navegação por categorias, visual gamer moderno e contato direto.</p><span class="projeto-cta"><i data-lucide="external-link"></i> Clique no site para ver como ficou</span></div>
+          </a>
+          <!-- Projeto 2: troque o mockup por uma imagem real usando uma tag img, se desejar. -->
+          <a class="projeto revelar" href="https://is.gd/AtelieDoOlhar" target="_blank" rel="noopener" aria-label="Abrir o site Ateliê do Olhar em nova aba">
+            <div class="projeto-imagem" style="background:radial-gradient(circle at 30% 35%,rgba(212,175,55,.18),transparent 38%),linear-gradient(135deg,#211b17,#090909)">
+              <span class="badge-projeto">PROJETO REAL · SITE NO AR</span>
+              <div class="mockup-site" style="transform:rotate(3deg)"><div class="barra"><i></i><i></i><i></i></div><b>Ateliê do Olhar</b><span>Beleza nos detalhes, cuidado em cada criação.</span></div>
+            </div>
+            <div class="projeto-info"><span class="tipo">Ateliê · Portfólio</span><h3>Ateliê do Olhar</h3><p>Site para ateliê com apresentação do negócio, portfólio visual de trabalhos artesanais e contato direto com o cliente.</p><span class="projeto-cta"><i data-lucide="external-link"></i> Clique no site para ver como ficou</span></div>
+          </a>
+        </div>
+        <div class="cta-projetos revelar">
+          <div><span class="sobretitulo">Vamos criar o próximo?</span><h3>O próximo pode ser o <span class="destaque">seu negócio.</span></h3><p>Sites próprios, elegantes e acessíveis para quem quer fortalecer sua marca e ter um espaço digital com identidade própria.</p></div>
+          <a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section class="secao" id="processo">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Sem complicação</span><span class="linha-dourada"></span><h2>Como <span class="destaque">funciona?</span></h2><p>Você entende cada etapa e sabe o que acontece do primeiro contato até a publicação.</p></div>
+        <div class="processo">
+          <article class="passo revelar"><div class="numero">01</div><h3>Conversa</h3><p>Você me conta sobre seu negócio, suas ideias e o que precisa.</p></article>
+          <article class="passo revelar"><div class="numero">02</div><h3>Proposta</h3><p>Definimos o que será feito, o prazo e o investimento, sem compromisso inicial.</p></article>
+          <article class="passo revelar"><div class="numero">03</div><h3>Criação</h3><p>Desenvolvo o site e compartilho a evolução para alinharmos os detalhes.</p></article>
+          <article class="passo revelar"><div class="numero">04</div><h3>Entrega + suporte</h3><p>Publicamos, conferimos tudo e explico como usar seu novo espaço digital.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="secao alternada" id="servicos">
+      <div class="container">
+        <div class="cabecalho-secao revelar"><span class="sobretitulo">Soluções para cada momento</span><span class="linha-dourada"></span><h2>Serviços e <span class="destaque">investimento.</span></h2><p>Os valores abaixo são referências ilustrativas. Cada projeto recebe uma proposta conforme suas necessidades.</p></div>
+        <div class="grid-3">
+          <article class="card preco-card revelar"><div class="icone"><i data-lucide="panel-top"></i></div><h3>Landing Page</h3><p>Uma página objetiva para apresentar seu negócio e transformar visitas em contatos.</p><div class="preco">R$ XXX</div><small style="color:#999">Valores sob consulta</small><ul class="lista-check"><li><i data-lucide="check"></i> Página única e responsiva</li><li><i data-lucide="check"></i> Apresentação dos serviços</li><li><i data-lucide="check"></i> Botão de WhatsApp</li><li><i data-lucide="check"></i> Formulário ou chamada para ação</li></ul><a class="btn btn-outline btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a></article>
+          <article class="card preco-card destaque-card revelar"><span class="mais-vendido">MAIS VERSÁTIL</span><div class="icone"><i data-lucide="gallery-vertical-end"></i></div><h3>Site Catálogo</h3><p>Para mostrar vários produtos, serviços ou trabalhos em páginas organizadas.</p><div class="preco">R$ XXX</div><small style="color:#999">Valores sob consulta</small><ul class="lista-check"><li><i data-lucide="check"></i> Páginas institucionais</li><li><i data-lucide="check"></i> Catálogo ou portfólio visual</li><li><i data-lucide="check"></i> Categorias e informações</li><li><i data-lucide="check"></i> Contato direto pelo WhatsApp</li><li><i data-lucide="check"></i> Layout adaptado ao celular</li></ul><a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a></article>
+          <article class="card preco-card revelar"><div class="icone"><i data-lucide="shopping-cart"></i></div><h3>Loja Simples</h3><p>Uma vitrine online organizada para apresentar produtos e facilitar pedidos.</p><div class="preco">R$ XXX</div><small style="color:#999">Valores sob consulta</small><ul class="lista-check"><li><i data-lucide="check"></i> Vitrine de produtos</li><li><i data-lucide="check"></i> Categorias e detalhes</li><li><i data-lucide="check"></i> Pedido ou consulta pelo WhatsApp</li><li><i data-lucide="check"></i> Orientação para publicação</li></ul><a class="btn btn-outline btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco</a></article>
+        </div>
+        <p style="font-size:.75rem;margin-top:20px">Domínio, hospedagem, integrações, meios de pagamento e manutenção podem ter custos adicionais. Tudo é alinhado na proposta.</p>
+      </div>
+    </section>
+
+    <!-- GARANTIAS -->
+    <section class="secao secao-escura" id="garantias">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Combinado é combinado</span><span class="linha-dourada"></span><h2>Transparência em <span class="destaque">cada etapa.</span></h2></div>
+        <div class="grid-4">
+          <article class="card revelar"><div class="icone"><i data-lucide="calendar-check"></i></div><h3>Prazo alinhado</h3><p>Data de entrega definida na proposta, considerando o envio dos materiais.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="pencil-ruler"></i></div><h3>Ajustes inclusos</h3><p>Rodadas e limites de ajustes descritos com clareza antes do início.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="headset"></i></div><h3>Suporte pós-entrega</h3><p>Período e formato de suporte combinados por escrito.</p></article>
+          <article class="card revelar"><div class="icone"><i data-lucide="folder-check"></i></div><h3>Arquivos do projeto</h3><p>Você recebe os arquivos e acessos previstos no escopo contratado.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section class="secao" id="sobre">
+      <div class="container sobre-grid">
+        <!-- Avatar ilustrativo: substitua por <img src="sua-foto.jpg" alt="Guilherme"> -->
+        <div class="avatar revelar"><i data-lucide="user-round"></i></div>
+        <div class="revelar"><span class="sobretitulo">Quem está por trás dos sites</span><span class="linha-dourada"></span><h2>Prazer, sou <span class="destaque">Guilherme.</span></h2>
+          <p style="margin-top:20px">Sou desenvolvedor web em início de carreira e tenho um objetivo claro: ajudar pequenos negócios a terem uma presença digital própria, bonita e funcional. Estou construindo minha trajetória projeto por projeto, com dedicação, transparência e atenção ao que cada cliente realmente precisa.</p>
+          <p style="margin-top:13px">Já entreguei dois projetos reais — Tuko Store e Ateliê do Olhar — que representam meus primeiros passos profissionais e estão disponíveis para você conhecer nesta página.</p>
+          <div class="timeline-mini">
+            <div class="timeline-item"><i></i><p><strong>Início</strong><br>Estudo e prática para transformar ideias em páginas web.</p></div>
+            <div class="timeline-item"><i></i><p><strong>Primeiros projetos</strong><br>Desenvolvimento e entrega da Tuko Store e do Ateliê do Olhar.</p></div>
+            <div class="timeline-item"><i></i><p><strong>Hoje</strong><br>Construindo soluções acessíveis para empreendedores locais.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS: substitua somente por falas reais autorizadas pelos clientes. -->
+    <section class="secao alternada" id="depoimentos">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Projetos em destaque</span><span class="linha-dourada"></span><h2>Experiências que <span class="destaque">estão começando.</span></h2><p>Prefiro mostrar o trabalho real a inventar avaliações. Aqui estão os objetivos atendidos em cada projeto.</p></div>
+        <div class="grid-2">
+          <article class="card depoimento revelar"><span class="aspas">“</span><h3>Tuko Store</h3><p>Projeto de loja virtual voltado ao universo PlayStation 4, com catálogo de jogos, categorias e caminho de contato para interessados.</p><div class="autor">Projeto realizado<small>Loja virtual de games</small></div></article>
+          <article class="card depoimento revelar"><span class="aspas">“</span><h3>Ateliê do Olhar</h3><p>Presença digital criada para apresentar o ateliê, valorizar os trabalhos artesanais e facilitar o contato com possíveis clientes.</p><div class="autor">Projeto realizado<small>Ateliê e portfólio</small></div></article>
+        </div>
+        <p class="aviso-demo">Nota: estes cards descrevem os projetos; não são depoimentos ou citações atribuídas aos clientes.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="secao" id="faq">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Dúvidas frequentes</span><span class="linha-dourada"></span><h2>Vamos deixar tudo <span class="destaque">mais claro?</span></h2></div>
+        <div class="faq-lista">
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>Preciso entender de tecnologia?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Não. Eu explico as etapas em linguagem simples e ajudo você a decidir o que faz sentido para seu negócio.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>Quanto tempo leva para ficar pronto?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Depende do tamanho do site e da disponibilidade dos textos, fotos e informações. O prazo é combinado na proposta antes de começar.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>Posso atualizar o site sozinho depois?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Isso depende da solução escolhida. Podemos combinar uma estrutura simples de atualização ou um serviço de manutenção para alterações futuras.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>O site funciona no celular?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Sim. Os projetos são pensados para se adaptar a celulares, tablets e computadores.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>E se eu não gostar do resultado?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Alinhamos referências e expectativas no começo. A proposta também informa quantas rodadas de ajustes estão incluídas para chegarmos ao resultado combinado.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>Preciso pagar mensalidade?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Não existe mensalidade de desenvolvimento por padrão. Porém, domínio, hospedagem, ferramentas externas ou manutenção podem ter cobranças próprias, que serão explicadas antes.</p></div></article>
+          <article class="faq-item revelar"><button class="faq-pergunta" aria-expanded="false"><span>Como recebo os pedidos?</span><i data-lucide="plus"></i></button><div class="faq-resposta"><p>Podemos configurar botões que abrem uma conversa no WhatsApp, formulários ou um catálogo. A melhor opção depende do seu atendimento e dos produtos ou serviços.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG / DICAS -->
+    <section class="secao alternada" id="dicas">
+      <div class="container">
+        <div class="cabecalho-secao revelar"><span class="sobretitulo">Ideias para seu negócio</span><span class="linha-dourada"></span><h2>Dicas para fortalecer sua <span class="destaque">presença online.</span></h2><p>Conteúdo direto para ajudar você a dar os próximos passos no digital.</p></div>
+        <div class="grid-3">
+          <article class="card artigo revelar"><span class="tag">Presença digital</span><h3>Marketplace x site próprio: qual a diferença?</h3><p>Entenda o papel de cada canal e por que ter um endereço próprio pode fortalecer sua marca sem exigir que você abandone outras plataformas.</p><a class="link-texto" href="#por-que">Ler mais <i data-lucide="arrow-right"></i></a></article>
+          <article class="card artigo revelar"><span class="tag">Atendimento</span><h3>Como facilitar as vendas pelo WhatsApp</h3><p>Organize informações, fotos, catálogo e formas de contato para que o cliente saiba exatamente como pedir.</p><a class="link-texto" href="#contato">Ler mais <i data-lucide="arrow-right"></i></a></article>
+          <article class="card artigo revelar"><span class="tag">Seu negócio</span><h3>3 sinais de que seu negócio precisa de um site</h3><p>Você depende apenas das redes sociais, tem dificuldade para apresentar tudo ou quer passar mais confiança? Talvez seja a hora de ter um espaço próprio.</p><a class="link-texto" href="#projetos">Ler mais <i data-lucide="arrow-right"></i></a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao" id="contato">
+      <div class="container">
+        <div class="cabecalho-secao centralizado revelar"><span class="sobretitulo">Vamos conversar?</span><span class="linha-dourada"></span><h2>Fale <span class="destaque">conosco.</span></h2><p>Me conta do seu negócio, sem compromisso. A gente conversa sobre o que pode funcionar para você.</p></div>
+        <div class="contato-grid">
+          <div class="contato-destaque revelar">
+            <span class="sobretitulo">Atendimento direto</span><h3>Seu próximo passo pode começar com uma mensagem.</h3>
+            <p style="margin-top:13px">Clique abaixo e fale comigo pelo WhatsApp. Vou entender sua ideia e tirar suas dúvidas.</p>
+            <a class="btn btn-dourado btn-whats link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle"></i> Fale Conosco no WhatsApp</a>
+            <p style="font-size:.78rem">Prefere conversar direto? Clique no botão acima e me chama no WhatsApp.</p>
+            <div class="redes">
+              <!-- Substitua # pelos endereços reais das suas redes sociais. -->
+              <a href="#" aria-label="Instagram — adicione seu link" title="Adicione seu Instagram"><i data-lucide="instagram"></i></a>
+              <a href="#" aria-label="GitHub — adicione seu link" title="Adicione seu GitHub"><i data-lucide="github"></i></a>
+              <a href="#" aria-label="E-mail — adicione seu link" title="Adicione seu e-mail"><i data-lucide="mail"></i></a>
+            </div>
+          </div>
+          <form class="formulario revelar" id="form-contato">
+            <div class="campo"><label for="nome">Seu nome *</label><input id="nome" name="nome" type="text" placeholder="Como posso te chamar?" required minlength="2"></div>
+            <div class="campo"><label for="negocio">Nome do negócio</label><input id="negocio" name="negocio" type="text" placeholder="Nome da sua loja, ateliê ou serviço"></div>
+            <div class="campo"><label for="telefone">Seu WhatsApp (opcional)</label><input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000"></div>
+            <div class="campo"><label for="mensagem">Conte um pouco sobre sua ideia *</label><textarea id="mensagem" name="mensagem" placeholder="Quero um site para..." required minlength="8"></textarea></div>
+            <button class="btn btn-outline btn-whats" type="submit"><i data-lucide="send"></i> Enviar pelo WhatsApp</button>
+            <p class="mensagem-form" id="mensagem-form" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="logo" href="#inicio"><strong>Guilherme</strong><span>Web Design</span></a><p>Sites próprios, elegantes e acessíveis para pequenos negócios que querem fortalecer sua marca e se aproximar dos clientes.</p></div>
+        <div class="footer-links"><strong>Links rápidos</strong><a href="#inicio">Início</a><a href="#projetos">Projetos realizados</a><a href="#servicos">Serviços</a><a href="#sobre">Sobre mim</a><a href="#faq">Dúvidas frequentes</a><a class="link-whatsapp" href="#" target="_blank" rel="noopener">Fale Conosco</a></div>
+        <div class="footer-links"><strong>Vamos conversar?</strong><a class="link-whatsapp" href="#" target="_blank" rel="noopener"><i data-lucide="message-circle" style="width:15px;vertical-align:middle"></i> WhatsApp</a><a href="#contato">Formulário de contato</a><a href="#projetos">Conheça meu trabalho</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="ano"></span> Guilherme Web Design. Todos os direitos reservados.</span><span>Feito com dedicação e um toque de dourado.</span></div>
+    </div>
+  </footer>
+
+  <!-- Botões flutuantes -->
+  <a class="whats-flutuante link-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp"><i data-lucide="message-circle"></i></a>
+  <a class="topo" href="#inicio" id="voltar-topo" aria-label="Voltar ao topo"><i data-lucide="arrow-up"></i></a>
+
+  <script>
+    /* =========================================================
+       JAVASCRIPT — CONFIGURAÇÕES PRINCIPAIS
+       Altere o número abaixo para atualizar TODOS os links WhatsApp.
+       Formato: 55 + DDD + número, sem espaços ou símbolos.
+       ========================================================= */
+    // ⚠️ Número de WhatsApp configurado (55 + DDD + número)
+    const NUMERO_WHATSAPP = "5577997022345";
+    const MENSAGEM_PADRAO = "Olá! Vi seu portfólio e quero saber mais sobre sites para meu negócio.";
+
+    // Cria todos os links de WhatsApp a partir de uma única constante.
+    function criarLinkWhatsApp(mensagem = MENSAGEM_PADRAO) {
+      return `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Ícones Lucide
+      if (window.lucide) window.lucide.createIcons();
+
+      // Atualiza automaticamente todos os links que possuem a classe link-whatsapp.
+      document.querySelectorAll(".link-whatsapp").forEach(link => {
+        link.href = criarLinkWhatsApp();
+        link.target = "_blank";
+        link.rel = "noopener";
+      });
+
+      // Ano automático no rodapé
+      document.getElementById("ano").textContent = new Date().getFullYear();
+
+      // Menu mobile: abre, fecha ao clicar em um link e fecha com Escape.
+      const menu = document.getElementById("menu-principal");
+      const toggle = document.getElementById("menu-toggle");
+      function fecharMenu() {
+        menu.classList.remove("aberto");
+        document.body.classList.remove("menu-aberto");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Abrir menu");
+        toggle.innerHTML = '<i data-lucide="menu"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      }
+      toggle.addEventListener("click", () => {
+        const abriu = !menu.classList.contains("aberto");
+        menu.classList.toggle("aberto", abriu);
+        document.body.classList.toggle("menu-aberto", abriu);
+        toggle.setAttribute("aria-expanded", String(abriu));
+        toggle.setAttribute("aria-label", abriu ? "Fechar menu" : "Abrir menu");
+        toggle.innerHTML = abriu ? '<i data-lucide="x"></i>' : '<i data-lucide="menu"></i>';
+        if (window.lucide) window.lucide.createIcons();
+      });
+      menu.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener("click", fecharMenu));
+      menu.querySelectorAll(".link-whatsapp").forEach(link => link.addEventListener("click", fecharMenu));
+      document.addEventListener("keydown", event => { if (event.key === "Escape") fecharMenu(); });
+
+      // Cabeçalho com borda ao rolar e botão voltar ao topo.
+      const header = document.querySelector(".header");
+      const voltarTopo = document.getElementById("voltar-topo");
+      function atualizarRolagem() {
+        header.classList.toggle("rolando", window.scrollY > 20);
+        voltarTopo.classList.toggle("visivel", window.scrollY > 500);
+      }
+      window.addEventListener("scroll", atualizarRolagem, { passive: true });
+      atualizarRolagem();
+
+      // Animações de entrada com Intersection Observer.
+      const elementos = document.querySelectorAll(".revelar");
+      if ("IntersectionObserver" in window) {
+        const observador = new IntersectionObserver((entradas, obs) => {
+          entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add("visivel");
+              obs.unobserve(entrada.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        elementos.forEach(el => observador.observe(el));
+      } else {
+        elementos.forEach(el => el.classList.add("visivel"));
+      }
+
+      // Efeito de digitação no Hero.
+      const frases = [
+        "Sua marca merece um espaço só dela.",
+        "Mais identidade. Mais proximidade. Mais possibilidades.",
+        "Um site pensado para a realidade do seu negócio."
+      ];
+      const campoDigitacao = document.getElementById("texto-digitando");
+      let fraseAtual = 0, caractere = 0, apagando = false;
+      function digitar() {
+        const frase = frases[fraseAtual];
+        campoDigitacao.textContent = frase.substring(0, caractere);
+        if (!apagando && caractere < frase.length) {
+          caractere++;
+          setTimeout(digitar, 48);
+        } else if (!apagando) {
+          apagando = true;
+          setTimeout(digitar, 1750);
+        } else if (caractere > 0) {
+          caractere--;
+          setTimeout(digitar, 23);
+        } else {
+          apagando = false;
+          fraseAtual = (fraseAtual + 1) % frases.length;
+          setTimeout(digitar, 350);
+        }
+      }
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) digitar();
+      else campoDigitacao.textContent = frases[0];
+
+      // FAQ accordion acessível em JavaScript puro.
+      document.querySelectorAll(".faq-pergunta").forEach(botao => {
+        botao.addEventListener("click", () => {
+          const item = botao.closest(".faq-item");
+          const resposta = item.querySelector(".faq-resposta");
+          const estavaAberto = item.classList.contains("ativo");
+          // Fecha os outros itens para manter a leitura organizada.
+          document.querySelectorAll(".faq-item").forEach(outro => {
+            outro.classList.remove("ativo");
+            outro.querySelector(".faq-pergunta").setAttribute("aria-expanded", "false");
+            outro.querySelector(".faq-resposta").style.maxHeight = null;
+          });
+          if (!estavaAberto) {
+            item.classList.add("ativo");
+            botao.setAttribute("aria-expanded", "true");
+            resposta.style.maxHeight = resposta.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Valida o formulário e prepara uma mensagem com os dados para o WhatsApp.
+      const formulario = document.getElementById("form-contato");
+      const statusFormulario = document.getElementById("mensagem-form");
+      formulario.addEventListener("submit", event => {
+        event.preventDefault();
+        if (!formulario.reportValidity()) return;
+
+        const nome = document.getElementById("nome").value.trim();
+        const negocio = document.getElementById("negocio").value.trim();
+        const telefone = document.getElementById("telefone").value.trim();
+        const mensagem = document.getElementById("mensagem").value.trim();
+
+        const texto = [
+          "Olá! Vim pelo seu portfólio e gostaria de conversar sobre um site.",
+          `Nome: ${nome}`,
+          negocio ? `Negócio: ${negocio}` : "",
+          telefone ? `Meu WhatsApp: ${telefone}` : "",
+          `Minha ideia: ${mensagem}`
+        ].filter(Boolean).join("\n");
+
+        statusFormulario.textContent = "Mensagem preparada! Abrindo o WhatsApp em uma nova aba…";
+        const url = criarLinkWhatsApp(texto);
+        const novaAba = window.open(url, "_blank", "noopener,noreferrer");
+        if (!novaAba) {
+          statusFormulario.textContent = "O navegador bloqueou a nova aba. Use o botão principal do WhatsApp para conversar.";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
